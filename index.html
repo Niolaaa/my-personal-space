@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Corner ♡</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff8f6;
+            color: #542b39;
+            font-family: 'DM Sans', sans-serif;
+            transition: 0.3s;
+        }
+
+        body.dark {
+            background: #251a20;
+            color: #ffe7ed;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0dce2;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: inherit;
+            margin-left: 20px;
+            font-size: 13px;
+        }
+
+        nav a:hover {
+            color: #c05b7b;
+        }
+
+        .theme-btn {
+            border: none;
+            background: #f6dce5;
+            padding: 9px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 75vh;
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .tag {
+            background: #f8e3e9;
+            color: #9c4564;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 70px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #c05b7b;
+            font-style: italic;
+        }
+
+        .hero p {
+            line-height: 1.9;
+            font-size: 15px;
+            color: #876773;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #a94768;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 25px;
+            margin-right: 10px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            background: #79354e;
+        }
+
+        .hero-card {
+            background: #f5dce5;
+            width: 260px;
+            height: 320px;
+            border-radius: 150px 150px 30px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            transform: rotate(3deg);
+            flex-shrink: 0;
+        }
+
+        .hero-card div {
+            transform: rotate(-3deg);
+        }
+
+        .hero-card .emoji {
+            font-size: 75px;
+        }
+
+        section {
+            padding: 75px 10%;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-sub {
+            color: #987984;
+            margin-bottom: 35px;
+            font-size: 14px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #f2dfe5;
+            padding: 28px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #876773;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .emoji-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .hobbies {
+            background: #fcecf1;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .hobby {
+            background: white;
+            border-radius: 30px;
+            padding: 13px 20px;
+            font-size: 13px;
+        }
+
+        .quote {
+            text-align: center;
+            background: #a94768;
+            color: white;
+            padding: 65px 20px;
+        }
+
+        .quote h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .quote p {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .fact-box {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            max-width: 550px;
+            border: 1px solid #f2dfe5;
+        }
+
+        #fact {
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .fact-box button {
+            background: #a94768;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #f0dce2;
+            font-size: 12px;
+            color: #987984;
+        }
+
+        body.dark .card,
+        body.dark .fact-box {
+            background: #382630;
+            border-color: #62404f;
+        }
+
+        body.dark .card p,
+        body.dark .hero p {
+            color: #d7b6c3;
+        }
+
+        body.dark .hobbies {
+            background: #30212a;
+        }
+
+        body.dark .hobby {
+            background: #49313d;
+        }
+
+        body.dark header {
+            border-color: #62404f;
+        }
+
+        body.dark footer {
+            border-color: #62404f;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 65px;
+            }
+
+            .hero-card {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">my little corner ♡</div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#tech">Tech life</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">☾</button>
+</header>
+
+<!-- HOME -->
+
+<div class="hero">
+    <div class="hero-text">
+        <span class="tag">♡ 200 level Computer Science student</span>
+
+        <h1>Hey, I'm <span>Eniola.</span></h1>
+
+        <p>
+            Welcome to my little corner of the internet.
+            I'm a Computer Science student, an aspiring tech girl,
+            a creative thinker and a professional overthinker
+            (unfortunately, no certificate for that).
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="btn">Get to know me</a>
+            <a href="#contact" class="btn">Say hello ♡</a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div>
+            <div class="emoji">🎀</div>
+            <h2>just a girl<br>building her future.</h2>
+            <p>one line of code at a time.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2 class="section-title">A little about me ♡</h2>
+    <p class="section-sub">A human being with many tabs open. Literally and mentally.</p>
+
+    <div class="about-grid">
+
+        <div class="card">
+            <div class="emoji-icon">🎓</div>
+            <h3>The student</h3>
+            <p>
+                Currently studying Computer Science at university.
+                Learning, growing and trying to make sense of
+                everything from programming to algorithms.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji-icon">💻</div>
+            <h3>The tech girl</h3>
+            <p>
+                Exploring software development, Python, C++,
+                web development and artificial intelligence.
+                The goal? Build things that actually work!
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji-icon">🎨</div>
+            <h3>The creative side</h3>
+            <p>
+                I love exploring creative ideas, designing things,
+                experimenting with digital tools and finding
+                interesting ways to bring ideas to life.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji-icon">😂</div>
+            <h3>The personality</h3>
+            <p>
+                Funny, curious, occasionally unserious and
+                always asking questions. I can overthink
+                a situation and still find something to laugh about.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOBBIES -->
+
+<section class="hobbies" id="hobbies">
+    <h2 class="section-title">Things I enjoy ✨</h2>
+    <p class="section-sub">A few things that make me, well, me.</p>
+
+    <div class="hobby-list">
+        <span class="hobby">📚 Learning new things</span>
+        <span class="hobby">💻 Exploring technology</span>
+        <span class="hobby">🎨 Designing & creating</span>
+        <span class="hobby">🎬 Watching movies</span>
+        <span class="hobby">📱 Exploring digital tools</span>
+        <span class="hobby">✍️ Writing & ideas</span>
+        <span class="hobby">🎵 Listening to music</span>
+        <span class="hobby">🌱 Personal growth</span>
+    </div>
+</section>
+
+<!-- TECH -->
+
+<section id="tech">
+    <h2 class="section-title">My tech journey 💻</h2>
+    <p class="section-sub">Currently in my building era.</p>
+
+    <div class="about-grid">
+        <div class="card">
+            <div class="emoji-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Learning programming fundamentals and exploring what I can build.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji-icon">⚙️</div>
+            <h3>C++</h3>
+            <p>Understanding programming logic, problem-solving and object-oriented concepts.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji-icon">🌐</div>
+            <h3>Web development</h3>
+            <p>Exploring HTML, CSS and JavaScript to create websites from scratch.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji-icon">🤖</div>
+            <h3>AI & automation</h3>
+            <p>Curious about artificial intelligence, automation and the future of tech.</p>
+        </div>
+    </div>
+</section>
+
+<!-- RANDOM FACTS -->
+
+<section>
+    <h2 class="section-title">Random little facts 🌷</h2>
+    <p class="section-sub">Because a profile should have some personality.</p>
+
+    <div class="fact-box">
+        <h3>Get to know me better!</h3>
+
+        <p id="fact">
+            I'm a Computer Science student trying to turn curiosity into skills.
+        </p>
+
+        <button onclick="newFact()">Tell me another fact ♡</button>
+    </div>
+</section>
+
+<!-- QUOTE -->
+
+<div class="quote">
+    <h2>"Figuring it out as I go."</h2>
+    <p>And honestly, that's part of the fun.</p>
+</div>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Let's connect ♡</h2>
+
+    <p class="section-sub">
+        Always open to learning, creating and meeting interesting people.
+    </p>
+
+    <a href="https://www.snapchat.com/add/"callherenny class="btn" target="_blank">
+    Add me on Snapchat 👻
+</a>
+</section>
+
+<footer>
+    Made with ♡, curiosity and probably too many open browser tabs.
+    <br><br>
+    © 2026 Eniola | My little corner of the internet
+    <br><br>
+    <span id="clock"></span>
+</footer>
+
+<script>
+
+    // DARK MODE
+
+    function toggleTheme() {
+        document.body.classList.toggle("dark");
+    }
+
+    // RANDOM FACTS
+
+    const facts = [
+        "I'm a Computer Science student with a lot of ideas and a growing list of things I want to learn.",
+        "I enjoy exploring digital tools and finding creative ways to use them.",
+        "I believe you can be serious about your goals and still be unserious sometimes.",
+        "My curiosity has probably opened more browser tabs than I can count.",
+        "One day, I want to look back at this website and see how far I've come.",
+        "I'm learning to turn ideas into actual projects, one step at a time."
+    ];
+
+    function newFact() {
+        const random = Math.floor(Math.random() * facts.length);
+        document.getElementById("fact").textContent = facts[random];
+    }
+
+    // LIVE CLOCK
+
+    function updateClock() {
+        const now = new Date();
+
+        document.getElementById("clock").textContent =
+            "It's currently " + now.toLocaleTimeString();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+</html>
